@@ -1,9 +1,11 @@
 <?php
 
 
-require('./Jasa.php');
+require_once('./Jasa.php');
+require_once('./VirtualAccount.php');
 
 use Pbo\Marketplace\Jasa;
+use Pbo\Marketplace\VirtualAccount;
 
 //
 $produk = new Jasa();
@@ -28,4 +30,5 @@ echo "<br/>";
 echo "Pajak:". $produk->pajak() ."%";
 echo "<br/>";
 
-echo "Metode Pembayaran". $produk->payment('qris');
+echo "Metode Pembayaran". $produk->payment(new VirtualAccount());
+echo "Metode Pembayaran". $produk->payment(new qris());
