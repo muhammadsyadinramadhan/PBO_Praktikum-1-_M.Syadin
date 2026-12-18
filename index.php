@@ -1,21 +1,17 @@
 <?php
 
-//Manggil file propertyconstant
-require('./PropertyConstant.php');
+require_once('./Jasa.php');
+require_once('./VirtualAccount.php');
+require_once('./qris.php');
 
-use Pbo\Marketplace\Produk;
+use Pbo\Marketplace\Jasa;
+use Pbo\Marketplace\VirtualAccount;
+use Pbo\Marketplace\qris;
 
-//
-$produk = new Produk();
+$produk = new Jasa();
 
 $produk->setKode('P0001')->setNama('Laptop')->setHarga(10000000)->setStok(5);
 
-// $produk->kode = 'P0001';
-// $produk->nama = 'Laptop';
-// $produk->harga = '10000000';
-// $produk->stok = '5';
-
-//hasil
 echo "Produk: ". $produk->getNama();
 echo "<br/>";
 
@@ -28,4 +24,6 @@ echo "<br/>";
 echo "Pajak:". $produk->pajak() ."%";
 echo "<br/>";
 
-echo "Total harga setelah pajak: Rp.". $produk->total();
+echo "Metode Pembayaran". $produk->payment(new VirtualAccount());
+echo "<br/>";
+echo "Metode Pembayaran". $produk->payment(new qris());
